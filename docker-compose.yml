@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8888:3000"
+    volumes:
+      - ./src:/app/src:ro
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production

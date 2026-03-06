@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台風進路履歴可視化</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading overlay -->
+        <div id="loading" class="loading-overlay">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>台風データを読み込み中...</p>
+            </div>
+        </div>
+
+        <!-- Map container -->
+        <div id="map"></div>
+
+        <!-- Control panel -->
+        <div id="controls" class="control-panel">
+            <h1>台風進路履歴</h1>
+
+            <!-- Year filter -->
+            <div class="filter-section">
+                <label>年代</label>
+                <div class="year-range">
+                    <select id="yearStart">
+                        <!-- Populated by JS -->
+                    </select>
+                    <span>〜</span>
+                    <select id="yearEnd">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Month filter -->
+            <div class="filter-section">
+                <label>月</label>
+                <div class="month-buttons" id="monthFilter">
+                    <button data-month="0" class="active">全て</button>
+                    <button data-month="7">7月</button>
+                    <button data-month="8">8月</button>
+                    <button data-month="9">9月</button>
+                    <button data-month="10">10月</button>
+                </div>
+            </div>
+
+            <!-- Landfall filter -->
+            <div class="filter-section">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="landfallOnly">
+                    <span>日本接近のみ</span>
+                </label>
+            </div>
+
+            <!-- Animation controls -->
+            <div class="filter-section">
+                <label>アニメーション</label>
+                <div class="animation-controls">
+                    <button id="playBtn" class="play-btn">▶ 再生</button>
+                    <div class="speed-control">
+                        <span>速度:</span>
+                        <input type="range" id="speedSlider" min="1" max="10" value="5">
+                    </div>
+                </div>
+                <div class="animation-progress">
+                    <span id="currentYear">-</span>
+                    <input type="range" id="yearSlider" min="1995" max="2024" value="1995">
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-section">
+                <div class="stat">
+                    <span class="stat-value" id="typhoonCount">0</span>
+                    <span class="stat-label">台風数</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="displayedCount">0</span>
+                    <span class="stat-label">表示中</span>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <h3>勢力（最大風速）</h3>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #3498db;"></span>
+                    <span>&lt; 34kt (熱帯低気圧)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #2ecc71;"></span>
+                    <span>34-63kt (台風)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #f39c12;"></span>
+                    <span>64-84kt (強い台風)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #e74c3c;"></span>
+                    <span>85-104kt (非常に強い台風)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #9b59b6;"></span>
+                    <span>≥105kt (猛烈な台風)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typhoon info tooltip -->
+        <div id="typhoonInfo" class="typhoon-info hidden">
+            <h3 id="infoName"></h3>
+            <div id="infoDetails"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/d3@7.8.5/dist/d3.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
